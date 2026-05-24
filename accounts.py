@@ -11,5 +11,10 @@ def create_account(account_id, owner, balance=0):
     print(f"Account {account_id} created for {owner}.")
     return account
 
-def get_account(account_id):
-    return registry.get(account_id)  # returns a REFERENCE, not a copy
+from datetime import datetime 
+  
+def get_account(account_id): 
+    acc = registry.get(account_id) 
+    if acc: 
+        acc["last_accessed"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
+    return acc
